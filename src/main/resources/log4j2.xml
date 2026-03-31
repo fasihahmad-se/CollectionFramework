@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn" packages="org.example">
+
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d %t - %c - %mask{%msg}%n"/>
+<!--            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %t - %c - -->
+<!--            %replace{%replace{%msg}{password=[^|]+}{password=******}}{cnic=[^|]+}{cnic=******}%n"/>-->
+        </Console>
+        <!-- File Appender -->
+        <File name="File" fileName="app.log">
+            <PatternLayout pattern="%d %t - %c - %mask{%msg}%n"/>
+<!--            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %t - %c -->
+<!--            - %replace{%replace{%msg}{password=[^|]+}{password=******}}{cnic=[^|]+}{cnic=******}%n"/>-->
+        </File>
+    </Appenders>
+    <Loggers>
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
